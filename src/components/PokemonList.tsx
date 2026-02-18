@@ -15,13 +15,11 @@ const PokemonList = () => {
     const loaderRef = useRef<HTMLDivElement | null>(null)
 
     useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting && hasNextPage) {
-                    fetchNextPage()
-                }
-            },
-            { threshold: 1 }
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && hasNextPage) {
+                fetchNextPage()
+            }
+        }, { threshold: 1 }
         )
 
         if (loaderRef.current) {
